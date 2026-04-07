@@ -1,0 +1,974 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6fc2bae9-e5df-4e68-a236-7924e4c1c243",
+      "name": "1️⃣ Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        32,
+        144
+      ],
+      "typeVersion": 1,
+      "notes": "수동 실행 트리거 - 테스트와 일회성 실행에 사용"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "process-customers",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "78cb5ecb-f7b1-437c-ae5b-aeaaf45f8202",
+      "name": "1️⃣ Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        32,
+        336
+      ],
+      "typeVersion": 2.1,
+      "webhookId": "b86ca244-e6ad-4f72-a074-3c5616e53ae9",
+      "notes": "웹훅 트리거 - 외부 시스템 연동용"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "c9ce734e-625c-4eda-bcca-77c521649d8e",
+      "name": "1️⃣ Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        32,
+        528
+      ],
+      "typeVersion": 1.2,
+      "notes": "스케줄 트리거 - 정기 실행용"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "id": "a591a9ae-2618-48c9-98fe-786685519b2f",
+      "name": "2️⃣ Merge Triggers",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        288,
+        320
+      ],
+      "typeVersion": 3.2,
+      "notes": "여러 트리거를 하나로 통합"
+    },
+    {
+      "parameters": {
+        "url": "https://hodragon5237.github.io/bizdata/biz.json",
+        "options": {}
+      },
+      "id": "7c168e24-b264-45b2-a2e6-4581f68d0862",
+      "name": "3️⃣ HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        512,
+        336
+      ],
+      "typeVersion": 4.2,
+      "notes": "외부 API에서 고객 데이터 가져오기"
+    },
+    {
+      "parameters": {
+        "content": "## 트리거 노드\n* n8n 워크플로우의 시작점",
+        "height": 928,
+        "width": 544
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -112,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "49debf15-d6fe-41e5-8cc6-49eb9b0b5d30",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "* Webhook Trigger는 외부에서 해당 웹훅 URL로 요청을 보내면 그 순간 워크플로우가 실행",
+        "height": 176,
+        "width": 336,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -96,
+        288
+      ],
+      "typeVersion": 1,
+      "id": "0864c394-f4ac-40ac-a24b-bb8000f8d58f",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "* Schedule 트리거는 정해진 시간이나 간격으로 워크플로우를 실행",
+        "height": 176,
+        "width": 336,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -96,
+        480
+      ],
+      "typeVersion": 1,
+      "id": "da112055-1345-4c5d-a054-728afc37370f",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "* Manual Trigger는 가장 간단한 트리거로, n8n UI에서 수동으로 버튼을 클릭하여 워크플로우를 실행",
+        "height": 176,
+        "width": 336,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -96,
+        96
+      ],
+      "typeVersion": 1,
+      "id": "5ec55bed-432f-4aa4-8722-282af1b5b9be",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "*Merge Triggers는 여러 개의 트리거 중 “어느 하나라도” 실행되면, 그 뒤 워크플로우를 공통으로 실행",
+        "height": 320,
+        "width": 160,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        256,
+        208
+      ],
+      "typeVersion": 1,
+      "id": "03e7d31a-ff13-46d8-a100-bbd8ed229111",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "* Form 트리거는 폼의 형식을 지정한 후, 폼의 내용을 전달을 하면 워크플로우를 실행",
+        "height": 240,
+        "width": 336,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -96,
+        672
+      ],
+      "typeVersion": 1,
+      "id": "c7929c6c-aed9-4678-aafd-5fd86001525f",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "formTitle": "Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What is your name"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        32,
+        752
+      ],
+      "id": "39ec97f0-e719-4e5f-a06b-732ca5786116",
+      "name": "1️⃣ Form Trigger",
+      "webhookId": "83d62b10-1a63-48f2-a633-872b9d06c585",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "id": "a2daeb1b-8296-47cf-93f9-d7b2fceec6d1"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c28d8a18-f063-4734-8698-fbec6d6bbf76",
+      "name": "4️⃣ IF (데이터 검증)",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        736,
+        336
+      ],
+      "typeVersion": 2.2,
+      "notes": "데이터가 있는지 검증"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3e3ad3df-4d29-4747-bb33-3425f3fe7d18",
+              "leftValue": "={{ $('3️⃣ HTTP Request').item.json.dealSize }}",
+              "rightValue": 6000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        928,
+        240
+      ],
+      "id": "584edb6b-dffd-4fe4-83a6-3cef38513bb4",
+      "name": "4️⃣ IF (Grade 구분1)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9fdbab61-1141-4b97-a378-82ef94560b0b",
+              "leftValue": "={{ $json.dealSize }}",
+              "rightValue": 4000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1168,
+        480
+      ],
+      "id": "c1d65e89-ca5c-49d8-8156-03b955701db6",
+      "name": "4️⃣ IF (Grade 구분2)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8dcc2365-db45-4b14-b7e3-17c1e67107a2",
+              "name": "name",
+              "value": "={{ $json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "bb8ef5b4-09af-4d6b-8139-320bf38b95df",
+              "name": "powerLevel",
+              "value": "={{ $json.dealSize }}",
+              "type": "number"
+            },
+            {
+              "id": "54a3f168-bfb5-49f0-ad3f-9119f95c4b61",
+              "name": "affiliation",
+              "value": "={{ $json.industry }}",
+              "type": "string"
+            },
+            {
+              "name": "grade",
+              "value": "High",
+              "type": "string",
+              "id": "e100c4a2-c2f1-49c4-a5ee-811f996795e2"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "39f889ab-4722-40c7-af7c-8bdb9677f6dc",
+      "name": "5️⃣ Set (High)",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1392,
+        192
+      ],
+      "typeVersion": 3.4,
+      "notes": "등급 설정"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d7da2bbe-2a5c-453b-b974-1ea4c8385f36",
+              "name": "name",
+              "value": "={{ $('4️⃣ IF (Grade 구분1)').item.json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "32ef786d-4c9d-47ad-9ec7-3823a3aa3b48",
+              "name": "powerLevel",
+              "value": "={{ $('4️⃣ IF (Grade 구분1)').item.json.dealSize }}",
+              "type": "string"
+            },
+            {
+              "id": "d66da79f-49b7-474d-abdd-6b9a0d84545a",
+              "name": "affiliation",
+              "value": "={{ $('4️⃣ IF (Grade 구분1)').item.json.industry }}",
+              "type": "string"
+            },
+            {
+              "name": "grade",
+              "value": "Medium",
+              "type": "string",
+              "id": "03999582-7a36-44b2-b993-72caf34d7337"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d0765d5a-9942-4bc5-9ad2-2bc31932c39f",
+      "name": "5️⃣Set (Medium)",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1392,
+        384
+      ],
+      "typeVersion": 3.4,
+      "notes": "등급 설정"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d02016fe-6533-495d-b631-671c3a14efd4",
+              "name": "name",
+              "value": "={{ $json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "72192baf-797e-4c8c-9ea0-92bb92394ec2",
+              "name": "powerLevel",
+              "value": "={{ $json.dealSize }}",
+              "type": "number"
+            },
+            {
+              "id": "02fff311-f95f-4ba8-8da8-664508765b86",
+              "name": "affiliation",
+              "value": "={{ $json.industry }}",
+              "type": "string"
+            },
+            {
+              "name": "grade",
+              "value": "Low",
+              "type": "string",
+              "id": "e9a4f45f-33e4-45b1-8990-2b86e71d534e"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0a713dc0-d515-4b23-8e69-86bc1864a48e",
+      "name": "5️⃣ Set (Low)",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1392,
+        576
+      ],
+      "typeVersion": 3.4,
+      "notes": "등급 설정"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "id": "cd33a83c-29ce-4ec7-894c-6b1956822e5b",
+      "name": "6️⃣ Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1616,
+        368
+      ],
+      "typeVersion": 3.2,
+      "notes": "모든 등급 데이터 병합"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1872,
+        384
+      ],
+      "id": "ea25ef46-776c-40b1-a2ca-460edc19b586",
+      "name": "7️⃣Convert to File"
+    },
+    {
+      "parameters": {
+        "content": "## ETL = Extract → Transform → Load 파이프라인 구현하기(아주 간단한 버전)\n* 데이터 처리에서 가장 기본적이면서도 핵심적인 개념",
+        "height": 1056,
+        "width": 2288,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -208,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "6717a116-6489-4644-a210-ee9728c2c536",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## Extract (추출)\n* 데이터를 다양한 원본에서 가져오는 단계",
+        "height": 928,
+        "width": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        448,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "4d48b50a-0d2e-42dd-9e2d-926a6002f20d",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n* HTTP Request 노드는 말 그대로 외부 서버와 통신하는 노드\n1. 데이터 가져오기 (GET)\n* 외부 API, JSON 데이터, 웹페이지 등에서 데이터를 가져옴\n2. 데이터 보내기 (POST, PUT, PATCH, DELETE 등)\n* 외부 API에 데이터를 전송\n3. 헤더 / 인증 / 파라미터 지정 가능\n* REST API 호출에 필요한 인증 토큰, 쿼리 파라미터, 요청 본문 설정 가능",
+        "height": 608,
+        "width": 192,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        464,
+        304
+      ],
+      "typeVersion": 1,
+      "id": "4651ae8e-3bf8-4bea-8a53-40777ed64545",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "content": "## Transform (변환/가공)\n* 가져온 데이터를 분석, 필터링, 계산, 정리",
+        "height": 928,
+        "width": 1088
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        688,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "146410e8-b06b-43e5-ad8a-66a6a3faa5d0",
+      "name": "Sticky Note9"
+    },
+    {
+      "parameters": {
+        "content": "* IF 노드는 워크플로우에서 말 그대로 “조건 판단”을 하는 노드예요. 쉽게 말하면 데이터를 체크하고 갈래를 나누는 갈림길\n* 1차 검증 : 데이터 추출은 되었는가?",
+        "height": 384,
+        "width": 166,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        704,
+        112
+      ],
+      "typeVersion": 1,
+      "id": "e1396319-6a87-4627-b227-dbb0021037e8",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "* IF 노드는 워크플로우에서 말 그대로 “조건 판단”을 하는 노드예요. 쉽게 말하면 데이터를 체크하고 갈래를 나누는 갈림길\n* 2차 맵핑 : 파워를 기준으로 grade 설정",
+        "height": 464,
+        "width": 438,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        160
+      ],
+      "typeVersion": 1,
+      "id": "5df95c9e-404c-4f3a-b657-e981a5dddb8a",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n* Edit Fields 노드는 말 그대로 데이터 항목에서 필드를 추가, 제거, 이름 변경 등을 하는 노드\n* 데이터가 없을 때도 워크플로우가 멈추지 않고 안전하게 다음 노드로 흘러가도록 하는 역할",
+        "height": 272,
+        "width": 438,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        896,
+        656
+      ],
+      "typeVersion": 1,
+      "id": "98e6625d-bceb-46d1-8bad-4c3575dd4a9f",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "da47905d-4ccf-42f9-8394-f0b11b5bad43",
+      "name": "❌ No Data Handler",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        928,
+        672
+      ],
+      "typeVersion": 3.4,
+      "notes": "데이터가 없을 때 처리"
+    },
+    {
+      "parameters": {
+        "content": "* Edit Fields 노드는 말 그대로 데이터 항목에서 필드를 추가, 제거, 이름 변경 등을 하는 노드\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n* Grade 필드를 추가하고 값 부여",
+        "height": 816,
+        "width": 182,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1360,
+        48
+      ],
+      "typeVersion": 1,
+      "id": "3c29a5a8-346f-4b65-8d27-ab8d5e86806d",
+      "name": "Sticky Note13"
+    },
+    {
+      "parameters": {
+        "content": "* Merge 노드는 여러 트리거나 노드에서 흘러온 데이터를 하나로 합치는 노드",
+        "height": 320,
+        "width": 182,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1568,
+        256
+      ],
+      "typeVersion": 1,
+      "id": "56c48b30-b7cf-4152-95ff-f32db9a4792e",
+      "name": "Sticky Note14"
+    },
+    {
+      "parameters": {
+        "content": "##  Load (적재)\n* 가공된 데이터를 목적지에 저장/전송",
+        "height": 928,
+        "width": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1792,
+        16
+      ],
+      "typeVersion": 1,
+      "id": "8d61a1dd-15f8-4b5a-a47a-6e5afdbf5d43",
+      "name": "Sticky Note15"
+    },
+    {
+      "parameters": {
+        "content": "* Convert to File 노드는 말 그대로 데이터를 “파일 형태”로 변환해주는 노드",
+        "height": 320,
+        "width": 198,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1824,
+        256
+      ],
+      "typeVersion": 1,
+      "id": "98b25242-807a-4d4e-b617-2d21d4ef33f7",
+      "name": "Sticky Note16"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=너는 B2B 세일즈 전략 전문가다. 아래 고객사 데이터를 기반으로 각 고객사를 분석하고, 실행 가능한 영업 전략을 수립하라. 각 고객사를 개별적으로 분석하되, 한 번의 응답으로 모두 작성하라.\n\n[입력 데이터]\n{{ JSON.stringify($items(\"6️⃣ Merge\").map(item => item.json), null, 2) }}\n\n---\n\n[출력 형식(JSON)]\n다음 구조를 반드시 지켜라:\n\n{\n  \"reportTitle\": \"고객사 분석 리포트\",\n  \"customers\": [\n    {\n      \"name\": \"\",\n      \"summary\": \"\",\n      \"value\": \"\",\n      \"insight\": \"\",\n      \"strategy\": {\n        \"approach\": \"\",\n        \"message\": \"\",\n        \"solution\": \"\",\n        \"shortTerm\": \"\",\n        \"longTerm\": \"\"\n      }\n    }\n  ]\n}\n\n---\n[분석 목표]\n각 고객사별로 다음을 수행하라:\n\n고객사 특성 요약\n산업군 기반 특징\npowerLevel 기반 고객 영향력 해석\ngrade(High/Medium 등급)의 의미 분석\n고객 가치 평가\n우리에게 중요한 고객인지 판단 (상/중/하)\n매출 기회 수준 추정\n전략적 중요도 판단\n핵심 인사이트 도출\n해당 산업군의 일반적인 니즈\n고객이 가질 가능성이 높은 문제\n우리가 제공할 수 있는 가치 포인트\n영업 전략 제안 (핵심)\n접근 전략 (아웃바운드 / 인바운드 / 파트너십 등)\n우선 공략 메시지 (구체적으로 작성)\n추천 상품/서비스 방향\n단기 액션 (1~2주 내 실행 가능한 것)\n중장기 전략\n\n[출력 형식]\n각 고객사별로 아래 형식을 반드시 지켜서 작성하라:\n\n[고객사명]\n🔍 고객 요약:\n💰 고객 가치 평가:\n🧠 핵심 인사이트:\n🚀 영업 전략:\n접근 전략:\n핵심 메시지:\n추천 솔루션:\n단기 액션:\n중장기 전략:\n\n[추가 지침]\n\n추상적인 내용 금지, 반드시 실행 가능한 전략 제시\n산업군별로 차별화된 전략을 제시할 것\npowerLevel이 높을수록 의사결정 영향력이 큰 것으로 간주\ngrade가 High일 경우 우선 공략 대상\n\n결과는 한국어로 작성하라.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        2192,
+        128
+      ],
+      "id": "71140abe-394e-4c1b-99b1-77829747102b",
+      "name": "Basic LLM Chain",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2192,
+        304
+      ],
+      "id": "9fdebb61-9ccb-4663-bf1c-90a72944244f",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gCX9FY3H365Gqof6",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.text;\n\n// ```json ... ``` 제거\nconst cleaned = raw\n  .replace(/```json\\n/, '')\n  .replace(/\\n```$/, '');\n\n// JSON 파싱\nconst data = JSON.parse(cleaned);\n\nlet md = `# ${data.reportTitle}\\n\\n`;\n\ndata.customers.forEach(c => {\n  md += `## ${c.name}\\n`;\n  md += `- 🔍 고객 요약: ${c.summary}\\n`;\n  md += `- 💰 고객 가치: ${c.value}\\n`;\n  md += `- 🧠 인사이트: ${c.insight}\\n`;\n  md += `- 🚀 전략:\\n`;\n  md += `  - 접근: ${c.strategy.approach}\\n`;\n  md += `  - 메시지: ${c.strategy.message}\\n`;\n  md += `  - 솔루션: ${c.strategy.solution}\\n`;\n  md += `  - 단기: ${c.strategy.shortTerm}\\n`;\n  md += `  - 중장기: ${c.strategy.longTerm}\\n\\n`;\n});\n\nreturn [{ json: { markdown: md } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2528,
+        128
+      ],
+      "id": "e1bcfebe-1f16-40b2-bba9-4f0338b6093c",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "html",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2736,
+        128
+      ],
+      "id": "8bf9748a-160f-4440-bcb0-f052f6f435c0",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "content": "# LLM 분석",
+        "height": 1056,
+        "width": 880,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2112,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "bc433e25-9c58-4365-a760-73ad90987b43",
+      "name": "Sticky Note17"
+    },
+    {
+      "parameters": {
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n* Google Gemini API 키를 등록해주는 노드",
+        "height": 272,
+        "width": 182,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2144,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "a3492602-452a-45f4-9299-0e5fb020984c",
+      "name": "Sticky Note18"
+    },
+    {
+      "parameters": {
+        "content": "* LLM 모델 세팅과 프롬프트를 설정하는 노드",
+        "height": 192,
+        "width": 278,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2160,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "fd366782-4d2d-40d0-ab26-898e3b19b962",
+      "name": "Sticky Note19"
+    },
+    {
+      "parameters": {
+        "content": "* 분석 결과를 포맷에 맞춰서 출력",
+        "height": 224,
+        "width": 390,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2480,
+        64
+      ],
+      "typeVersion": 1,
+      "id": "542355e6-82e6-4ea9-9e64-2e77a355cc4e",
+      "name": "Sticky Note20"
+    }
+  ],
+  "connections": {
+    "1️⃣ Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "2️⃣ Merge Triggers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1️⃣ Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "2️⃣ Merge Triggers",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "1️⃣ Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "2️⃣ Merge Triggers",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "2️⃣ Merge Triggers": {
+      "main": [
+        [
+          {
+            "node": "3️⃣ HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3️⃣ HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "4️⃣ IF (데이터 검증)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4️⃣ IF (데이터 검증)": {
+      "main": [
+        [
+          {
+            "node": "4️⃣ IF (Grade 구분1)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "❌ No Data Handler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4️⃣ IF (Grade 구분1)": {
+      "main": [
+        [
+          {
+            "node": "5️⃣ Set (High)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "4️⃣ IF (Grade 구분2)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4️⃣ IF (Grade 구분2)": {
+      "main": [
+        [
+          {
+            "node": "5️⃣Set (Medium)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "5️⃣ Set (Low)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5️⃣ Set (High)": {
+      "main": [
+        [
+          {
+            "node": "6️⃣ Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5️⃣Set (Medium)": {
+      "main": [
+        [
+          {
+            "node": "6️⃣ Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "5️⃣ Set (Low)": {
+      "main": [
+        [
+          {
+            "node": "6️⃣ Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "6️⃣ Merge": {
+      "main": [
+        [
+          {
+            "node": "7️⃣Convert to File",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7️⃣Convert to File": {
+      "main": [
+        []
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b68a4b68891d6ea1b209f53de3ee9a4e6e6cccd858999b1897eeb3c3064d1413"
+  }
+}
